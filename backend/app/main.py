@@ -6,6 +6,9 @@ Powered by IBM watsonx / IBM Granite LLM & 5-Agent Collaborative AI
 
 from fastapi import FastAPI, HTTPException, Body
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
+from pathlib import Path
 from typing import Dict, Any, List
 
 from app.config import settings
@@ -158,6 +161,19 @@ async def get_watsonx_status():
         "model_id": granite_client.model_id,
         "url": granite_client.url
     }
+
+# In production, Render builds the Vite app into frontend/dist.  Serve that
+# build from FastAPI so the dashboard and its /api routes share one origin.
+FRONTEND_DIST = Path(__file__).resolve().parents[2] / "frontend" / "dist"
+if FRONTEND_DIST.is_dir():
+    app.mount("/assets", StaticFiles(directory=FRONTEND_DIST / "assets"), name="assets")
+
+    @app.get("/{path:path}", include_in_schema=False)
+    async def serve_frontend(path: str):
+        requested_file = FRONTEND_DIST / path
+        if path and requested_file.is_file():
+            return FileResponse(requested_file)
+        return FileResponse(FRONTEND_DIST / "index.html")
 
 if __name__ == "__main__":
     import uvicorn
