@@ -82,7 +82,7 @@ export default function App() {
       />
 
       {/* Main Content Area */}
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 py-6">
+      <main className="flex-1 max-w-7xl w-full mx-auto px-3 py-4 sm:px-4 sm:py-6">
         {activeTab === "map" && (
           <MapAtlas
             districts={districts}
@@ -138,7 +138,7 @@ export default function App() {
       </main>
 
       {/* Footer */}
-      <footer className="bg-slate-950 border-t border-slate-800/80 py-4 px-4 text-center text-xs text-slate-400">
+      <footer className="bg-slate-950 border-t border-slate-800/80 py-4 px-3 text-center text-xs text-slate-400 sm:px-4">
         <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
           <p>
             © 2026 <strong>Jal-Drishti Saurashtra</strong> — AI-Powered Groundwater & Drought Governance

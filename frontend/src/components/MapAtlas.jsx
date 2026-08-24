@@ -153,7 +153,7 @@ export default function MapAtlas({
         {/* Left 2 Cols: Interactive Map */}
         <div className="lg:col-span-2 bg-slate-900/90 rounded-2xl border border-cyan-800/40 p-4 shadow-2xl flex flex-col">
           {/* Layer Bar */}
-          <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-800">
+          <div className="flex flex-col items-stretch gap-3 pb-3 border-b border-slate-800 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-center space-x-2">
               <Compass className="w-5 h-5 text-cyan-400" />
               <h3 className="text-sm font-bold text-white uppercase tracking-wider">
@@ -162,7 +162,7 @@ export default function MapAtlas({
             </div>
 
             {/* Layer Tabs */}
-            <div className="flex items-center space-x-1.5 bg-slate-950 p-1 rounded-xl border border-slate-800">
+            <div className="flex max-w-full items-center space-x-1.5 overflow-x-auto bg-slate-950 p-1 rounded-xl border border-slate-800 scrollbar-none">
               {[
                 { id: "depth", label: language === "gu" ? "ભૂગર્ભજળ ઊંડાઈ" : "Water Depth" },
                 { id: "drought", label: language === "gu" ? "દુષ્કાળ SPI" : "Drought Risk" },
@@ -172,7 +172,7 @@ export default function MapAtlas({
                 <button
                   key={layer.id}
                   onClick={() => setActiveLayer(layer.id)}
-                  className={`px-2.5 py-1 text-xs font-semibold rounded-lg transition-all ${
+                  className={`shrink-0 px-2.5 py-1 text-xs font-semibold rounded-lg transition-all ${
                     activeLayer === layer.id
                       ? "bg-cyan-600 text-white shadow-md shadow-cyan-600/30"
                       : "text-slate-400 hover:text-slate-200"
@@ -185,7 +185,7 @@ export default function MapAtlas({
           </div>
 
           {/* Leaflet Map Canvas */}
-          <div className="h-[460px] w-full rounded-xl overflow-hidden mt-3 relative border border-slate-800">
+          <div className="h-[340px] w-full rounded-xl overflow-hidden mt-3 relative border border-slate-800 sm:h-[460px]">
             <MapContainer
               center={[21.9, 70.8]}
               zoom={8}
@@ -271,7 +271,7 @@ export default function MapAtlas({
 
         {/* Right 1 Col: Selected District Deep Dive */}
         {selectedDistrict && (
-          <div className="bg-slate-900/90 rounded-2xl border border-cyan-700/40 p-5 shadow-2xl flex flex-col justify-between">
+          <div className="bg-slate-900/90 rounded-2xl border border-cyan-700/40 p-4 shadow-2xl flex flex-col justify-between sm:p-5">
             <div>
               <div className="flex items-center justify-between border-b border-slate-800 pb-3">
                 <div>
